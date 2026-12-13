@@ -17,7 +17,9 @@ Add-Type -AssemblyName System.Web.Extensions
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type @"
 using System;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+
 public static class CodexWindowNative {
   [DllImport("user32.dll")]
   public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
@@ -25,6 +27,29 @@ public static class CodexWindowNative {
   public static extern bool SetForegroundWindow(IntPtr hWnd);
   [DllImport("user32.dll")]
   public static extern bool IsIconic(IntPtr hWnd);
+}
+
+[ComImport, Guid("2E941141-7F97-4756-BA1D-9DECDE894A3D"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IApplicationActivationManager {
+  [PreserveSig]
+  int ActivateApplication([In, MarshalAs(UnmanagedType.LPWStr)] string appUserModelId, [In, MarshalAs(UnmanagedType.LPWStr)] string arguments, [In] uint options, [Out] out uint processId);
+  [PreserveSig]
+  int ActivateForFile([In, MarshalAs(UnmanagedType.LPWStr)] string appUserModelId, [In] IntPtr itemArray, [In, MarshalAs(UnmanagedType.LPWStr)] string verb, [Out] out uint processId);
+  [PreserveSig]
+  int ActivateForProtocol([In, MarshalAs(UnmanagedType.LPWStr)] string appUserModelId, [In] IntPtr itemArray, [Out] out uint processId);
+}
+
+public static class StoreAppLauncher {
+  public static uint Launch(string aumid, string arguments) {
+    var clsidType = Type.GetTypeFromCLSID(new Guid("45BA127D-10A8-46EA-8AB7-56EA9078943C"));
+    var mgr = (IApplicationActivationManager)Activator.CreateInstance(clsidType);
+    uint pid;
+    int hr = mgr.ActivateApplication(aumid, arguments ?? "", 0, out pid);
+    if (hr != 0) {
+      Marshal.ThrowExceptionForHR(hr);
+    }
+    return pid;
+  }
 }
 "@
 
@@ -38,6 +63,30 @@ function Focus-CodexWindow {
     return $true
   }
   return $false
+}
+
+function Get-CodexAumid {
+  $pkg = Get-AppxPackage -Name "OpenAI.Codex" -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($pkg -and $pkg.PackageFamilyName) {
+    return ($pkg.PackageFamilyName + "!App")
+  }
+  return $null
+}
+
+function Start-CodexUnified([string]$Arguments = "") {
+  $aumid = Get-CodexAumid
+  if ($aumid) {
+    try {
+      $null = [StoreAppLauncher]::Launch($aumid, $Arguments)
+      return
+    } catch {}
+  }
+  $aliasExe = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\chatgpt-desktop.exe"
+  if ([string]::IsNullOrWhiteSpace($Arguments)) {
+    Start-Process -FilePath $aliasExe
+  } else {
+    Start-Process -FilePath $aliasExe -ArgumentList $Arguments
+  }
 }
 
 function Get-RunningMainCodexPort {
@@ -146,7 +195,8 @@ if ([string]::IsNullOrWhiteSpace($ImagePath) -or -not (Test-Path -LiteralPath $I
 }
 
 $aliasExe = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\chatgpt-desktop.exe"
-if (-not (Test-Path -LiteralPath $aliasExe)) {
+$hasStore = [bool](Get-CodexAumid) -or (Test-Path -LiteralPath $aliasExe)
+if (-not $hasStore) {
   if (-not $ApplyOnly) {
     [System.Windows.Forms.MessageBox]::Show(
       $ui.ErrMissingCodex,
@@ -191,10 +241,10 @@ if ($ApplyOnly) {
 
 if ($null -eq $port) {
   $port = Get-FreeLoopbackPort $PreferredPort
-  Start-Process -FilePath $aliasExe -ArgumentList "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=$port"
+  Start-CodexUnified "--remote-debugging-address=127.0.0.1 --remote-debugging-port=$port"
 } elseif (-not $ApplyOnly -and -not (Focus-CodexWindow)) {
   # Wake hidden Electron window when user closed X previously without relaunching
-  Start-Process -FilePath $aliasExe
+  Start-CodexUnified ""
 }
 
 $ext = [IO.Path]::GetExtension($ImagePath).ToLowerInvariant()

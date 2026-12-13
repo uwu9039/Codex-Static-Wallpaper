@@ -15,8 +15,7 @@ $ui = Get-UiStrings $langCode
 Write-Host $ui.InstallBanner -ForegroundColor Cyan
 
 $pkg = Get-AppxPackage -Name "OpenAI.Codex" -ErrorAction SilentlyContinue | Select-Object -First 1
-$aliasExe = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\chatgpt-desktop.exe"
-if (-not $pkg -or -not (Test-Path -LiteralPath $aliasExe)) {
+if (-not $pkg -or [string]::IsNullOrWhiteSpace($pkg.PackageFamilyName)) {
   Write-Host $ui.InstallErrMissingStore -ForegroundColor Red
   exit 1
 }
