@@ -4,7 +4,7 @@
 
 A **minimalist, lightweight, ultra-low-footprint** static custom wallpaper tool for the Windows Microsoft Store edition of **OpenAI Codex (`OpenAI.Codex`)**.
 
-![Sample Wallpaper](assets/wallpaper.webp)
+![Codex Static Wallpaper Preview](assets/preview.webp)
 
 > **Sample Wallpaper Credit**: Original character design by **ZipZipPipe**.
 
@@ -52,6 +52,7 @@ Codex-Static-Wallpaper/
 ├── README.md
 ├── README.zh-CN.md
 ├── assets/
+│   ├── preview.webp      # In-app UI preview screenshot
 │   └── wallpaper.webp    # Default sample wallpaper (original character: ZipZipPipe)
 └── src/
     ├── Install.ps1

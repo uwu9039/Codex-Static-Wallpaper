@@ -4,7 +4,7 @@
 
 面向 Windows 微软商店版 **OpenAI Codex (`OpenAI.Codex`)** 的**极简、低占用、轻量化**静态自定义壁纸工具。
 
-![示例壁纸](assets/wallpaper.webp)
+![Codex 静态壁纸实机效果](assets/preview.webp)
 
 > **示例图片声明**：示例图片原人物设计：**ZipZipPipe**。
 
@@ -52,6 +52,7 @@ Codex-Static-Wallpaper/
 ├── README.md
 ├── README.zh-CN.md
 ├── assets/
+│   ├── preview.webp      # 客户端实机效果预览图
 │   └── wallpaper.webp    # 默认示例壁纸（原人物设计：ZipZipPipe）
 └── src/
     ├── Install.ps1
