@@ -1,37 +1,64 @@
-# Codex 静态低功耗壁纸 (Codex Static Wallpaper)
+# Codex 静态壁纸 (Codex Static Wallpaper)
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-为 Windows 微软商店版 **OpenAI Codex (`OpenAI.Codex`)** 提供零后台、零模糊滤镜、不改官方安装包的纯静态自定义壁纸方案。
+面向 Windows 微软商店版 **OpenAI Codex (`OpenAI.Codex`)** 的**极简、低占用、轻量化**静态自定义壁纸工具。
 
-![默认原创示例壁纸](assets/wallpaper.webp)
+![示例壁纸](assets/wallpaper.webp)
 
-## 特点
-- **不改官方程序文件**：不解包、不篡改 `WindowsApps` 内的签名文件，不影响商店自动更新。
-- **真正零后台低耗电**：注入后启动器立即退出，没有任何后台轮询 Guard/Agent；界面使用纯 CSS 静态背景，不启用消耗 GPU 的 `backdrop-filter` 实时毛玻璃与 JS 定时器。
-- **浅色 / 深色自动适配**：在 Codex 设置中切换浅色或深色主题时，壁纸遮罩与配色自动适配，无需重启。
-- **中英文双语界面**：自动跟随系统语言显示中文或英文提示（也可通过 `-Lang zh` / `-Lang en` 参数手动指定）。
-- **防误删安全卸载**：运行时文件统一安装在隔离目录 `%LOCALAPPDATA%\CodexStaticWallpaper`，不会把文件散落在盘符根目录，卸载时按安装清单定点清理，绝不递归删除你的其他目录。
+> **示例图片声明**：示例图片原人物设计：**ZipZipPipe**。
+
+## 核心卖点：极简 · 低占用 · 轻量化
+- **极致轻量极简（脚本仅几十 KB，零运行时打包）**：完全基于 Windows 系统原生组件（PowerShell + `.NET` + VBS），不夹带 Node.js、Python 或额外守护程序。
+- **真正低占用低耗电**：仅在启动时向主窗口注入一段纯 CSS 静态样式后立即退出——**后台 `0` 进程、`0%` 空闲 CPU 占用**，不跑 DOM 定时轮询，也不启用吃 GPU 续航的 `backdrop-filter` 实时毛玻璃模糊。
+- **零侵入官方程序**：不解包、不改动 `WindowsApps` 签名目录，不影响微软商店自动更新。
+- **浅色 / 深色自动适配**：在 Codex 设置中切换浅色或深色外观时，壁纸透明度与局部半透明底色纯 CSS 自动响应，无需重启。
+- **中英文双语自适应**：自动识别系统语言与区域设置显示简体中文或英文界面（也支持 `-Lang zh` / `-Lang en` 手动指定）。
+- **防误删安全卸载**：运行时文件全部隔离写入 `%LOCALAPPDATA%\CodexStaticWallpaper`。即便解压在 `D:\` 根目录运行，卸载也绝不使用递归删目录，严格按安装清单定点清理。
 
 ---
 
 ## 快速使用
 
 ### 1. 安装
-1. 确认电脑已从 Microsoft Store 安装官方 Codex 客户端。
-2. 双击 **`Install.bat`**（也可以直接把你喜欢的 `.png` / `.jpg` / `.webp` 图片拖到 `Install.bat` 上带着壁纸安装）。
-3. 安装脚本会自动提取高分辨率官方图标（`icon-chatgpt.ico`），并在**桌面**和**开始菜单**生成 **`Codex (静态壁纸)`** 快捷方式。
+1. 确认已从 Microsoft Store 安装官方 Codex 客户端。
+2. 双击 **`Install.bat`**（也可直接把 `.png` / `.jpg` / `.webp` 壁纸图拖到 `Install.bat` 上安装）。
+3. 脚本会自动提取高清官方图标（`icon-chatgpt.ico`），并在**桌面**和**开始菜单**创建 **`Codex (静态壁纸)`** 快捷方式。
 
-> 建议：右键桌面的 **`Codex (静态壁纸)`** → **固定到任务栏**，平时直接点任务栏图标即可。
+> 建议：右键桌面的 **`Codex (静态壁纸)`** → **固定到任务栏**，日常一点即开。
 
-### 2. 日常打开与后台说明
+### 2. 日常打开与进程说明
 - **打开**：点击桌面 / 开始菜单 / 任务栏中的 **`Codex (静态壁纸)`**。
-- **若不小心点开了原版入口**：再次双击 **`Codex (静态壁纸)`**，弹窗会提示是否重启加载壁纸（点“是”即可切换；若已在壁纸模式下或点右上角 `×` 隐藏在后台，会直接唤醒窗口并保持会话）。
-- **如何完全退出进程**：官方 Windows 版 Codex 点右上角 `×` 只是隐藏窗口；如需彻底关闭全部驻留进程，请在窗口内按 **`Ctrl + Q`**（或点击菜单 **`文件` → `退出`**）。
+- **若不小心先打开了原版入口**：再次双击 **`Codex (静态壁纸)`**，弹窗会询问是否重启并加载壁纸。
+- **点了右上角 `×` 之后**：Windows 版 Codex 点 `×` 会默认隐藏到后台（在右下角 `^` 溢出托盘里）而非退出；再双击 **`Codex (静态壁纸)`** 可直接把隐藏中的原窗口唤回前台。如需彻底关闭全部 Codex 进程，请在窗口内按 **`Ctrl + Q`**（`文件 → 退出`）。
 
 ### 3. 更换壁纸
-- 双击 **`Change-Wallpaper.bat`** 弹窗选择图片，或直接把图片拖到 `Change-Wallpaper.bat` 图标上。
-- 超过 `1920px` 的大图会自动无损等比缩放以降低显存占用。若 Codex 当前处于壁纸模式，新壁纸会立即生效。
+- 双击 **`Change-Wallpaper.bat`** 弹窗选择图片，或直接把图片拖到 `Change-Wallpaper.bat` 上。
+- > **个人推荐**：由于本工具主打极简轻量化、故意关闭了消耗 GPU 的实时毛玻璃模糊，**个人推荐更换带有磨砂质感 / 柔焦低对比留白的壁纸图片**——既不和对话文字抢视觉，也不用花任何额外显卡与电池功耗。
+- 超过 `1920px` 的大图会自动用内置 `.NET System.Drawing` 等比压缩以节省显存；如果 Codex 正在壁纸模式下运行，新壁纸会即时生效。
 
 ### 4. 安全卸载
-- 双击 **`Uninstall.bat`** 并确认 `Y`：仅删除 `%LOCALAPPDATA%\CodexStaticWallpaper` 内本工具生成的文件与桌面/开始菜单快捷方式，**不会删除你的源码目录、壁纸原图或个人数据**。
+- 双击 **`Uninstall.bat`** 并确认 `Y`：仅删除 `%LOCALAPPDATA%\CodexStaticWallpaper` 内本工具创建的运行文件及桌面/开始菜单快捷方式，绝不影响你的项目代码、原图与 Codex 对话数据。
+
+---
+
+## 目录说明
+```text
+Codex-Static-Wallpaper/
+├── Install.bat           # 一键安装（支持拖拽图片）
+├── Change-Wallpaper.bat  # 一键换壁纸（支持拖拽图片与热更新）
+├── Uninstall.bat         # 安全定点卸载
+├── LICENSE
+├── README.md
+├── README.zh-CN.md
+├── assets/
+│   └── wallpaper.webp    # 默认示例壁纸（原人物设计：ZipZipPipe）
+└── src/
+    ├── Install.ps1
+    ├── Change-Wallpaper.ps1
+    ├── Uninstall.ps1
+    ├── WallpaperHelper.ps1
+    ├── Launch-Codex.ps1
+    ├── Launch-Codex.vbs
+    └── wallpaper.css
+```

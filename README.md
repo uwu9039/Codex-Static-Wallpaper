@@ -2,16 +2,19 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-A lightweight, **zero-daemon, zero-blur** static custom wallpaper solution for the Windows Microsoft Store edition of **OpenAI Codex (`OpenAI.Codex`)**.
+A **minimalist, lightweight, ultra-low-footprint** static custom wallpaper tool for the Windows Microsoft Store edition of **OpenAI Codex (`OpenAI.Codex`)**.
 
-![Default Original Sample Wallpaper](assets/wallpaper.webp)
+![Sample Wallpaper](assets/wallpaper.webp)
 
-## Features
-- **Non-invasive**: Never modifies or unpacks signed files inside `WindowsApps`. Official Microsoft Store updates continue working cleanly.
-- **Ultra-low power & resource usage**: The launcher exits immediately once CSS is injected—no background polling agents, no `setInterval` timers, no `MutationObserver` loops, and no GPU-heavy `backdrop-filter` blur passes.
-- **Automatic Light / Dark adaptation**: Switching between Light and Dark appearance in Codex Settings updates the wallpaper opacity and surface colors automatically via pure CSS.
-- **Manifest-guarded safe uninstall**: Runtime files live exclusively inside `%LOCALAPPDATA%\CodexStaticWallpaper`. Even if you extract this repo to a drive root (e.g. `D:\`), `Uninstall.bat` never uses blind recursive deletion—it removes only its own tracked files and shortcuts.
-- **Bilingual UI (EN / 简体中文)**: Automatically follows your Windows display language (or accepts `-Lang en` / `-Lang zh`).
+> **Sample Wallpaper Credit**: Original character design by **ZipZipPipe**.
+
+## Core Highlights — Minimalist · Lightweight · Ultra-Low Footprint
+- **Truly Minimalist (`~30 KB` of scripts, zero bundled runtimes)**: Built purely on built-in Windows components (PowerShell + `.NET` + VBS). No Electron wrapper, no Node.js runtime, no Python needed.
+- **Ultra-Low Power & Resource Usage**: Injects a single pure CSS `<style>` rule once and exits immediately—**`0%` idle background CPU**, no polling daemon, no `setInterval` timers, no `MutationObserver` loops, and no GPU-draining real-time `backdrop-filter` blur shaders.
+- **Non-invasive**: Never modifies or unpacks signed files inside `WindowsApps`. Microsoft Store auto-updates continue working cleanly.
+- **Automatic Light / Dark Adaptation**: Automatically adjusts wallpaper opacity and translucent UI surfaces when you switch Light/Dark appearance inside Codex Settings.
+- **Bilingual Localization (EN / 简体中文)**: Automatically matches your Windows language (`en` / `zh-CN`), or accepts `-Lang en` / `-Lang zh`.
+- **Safe Manifest-Guarded Uninstall**: Runtime files stay isolated under `%LOCALAPPDATA%\CodexStaticWallpaper`. Even if extracted to a drive root (e.g. `D:\`), `Uninstall.bat` never performs blind recursive deletion—it removes only its own tracked files and shortcuts.
 
 ---
 
@@ -22,19 +25,20 @@ A lightweight, **zero-daemon, zero-blur** static custom wallpaper solution for t
 2. Double-click **`Install.bat`** (or drag & drop any `.png` / `.jpg` / `.webp` wallpaper directly onto `Install.bat`).
 3. The installer extracts the high-resolution official Codex icon (`icon-chatgpt.ico`) and creates **`Codex (Wallpaper)`** shortcuts on your Desktop and Start Menu.
 
-> **Tip**: Right-click the Desktop shortcut **`Codex (Wallpaper)`** → **Pin to taskbar** for one-click daily access.
+> **Tip**: Right-click **`Codex (Wallpaper)`** → **Pin to taskbar** for effortless daily launches.
 
 ### 2. Daily Usage & Process Behavior
-- **Launch**: Click **`Codex (Wallpaper)`** on your Desktop, Start Menu, or Taskbar.
-- **Already running in normal mode?** Clicking **`Codex (Wallpaper)`** detects it and asks if you want to restart with static wallpaper loaded.
-- **Already hidden in background?** On Windows, Codex hides its window instead of quitting when you click the `×` close button (leaving processes alive under the hidden tray overflow). Double-clicking **`Codex (Wallpaper)`** wakes the existing window right back up without restarting. To completely quit all Codex processes, press **`Ctrl + Q`** inside the app (`File → Quit`).
+- **Launch**: Click **`Codex (Wallpaper)`** on Desktop, Start Menu, or Taskbar.
+- **Already running in standard mode?** Clicking **`Codex (Wallpaper)`** detects it and asks whether to restart in wallpaper mode.
+- **Window closed (`×`) earlier?** On Windows, Codex hides its window in the background on `×` instead of exiting (check the hidden tray overflow `^`). Double-clicking **`Codex (Wallpaper)`** wakes the existing window right back up without restarting. To completely terminate all Codex processes, press **`Ctrl + Q`** inside the app (`File → Quit`).
 
 ### 3. Change Wallpaper
-- Double-click **`Change-Wallpaper.bat`** to pick an image, or drag & drop an image onto `Change-Wallpaper.bat`.
-- Images larger than `1920px` are automatically downscaled smoothly using built-in `.NET System.Drawing` to keep GPU texture memory low. If Codex is currently running in wallpaper mode, the new wallpaper applies immediately.
+- Double-click **`Change-Wallpaper.bat`** to pick a file, or drag & drop any image onto `Change-Wallpaper.bat`.
+- > **Personal Recommendation**: Because real-time GPU blur is intentionally disabled to stay **minimalist and ultra-low-power**, we **personally recommend using wallpapers with a frosted / soft-focus texture** (like soft mist, matte watercolor, or subtle frosted tones). You get effortless text legibility without any GPU shader overhead.
+- Images larger than `1920px` are automatically downscaled cleanly with `.NET System.Drawing` to minimize VRAM usage. Running wallpaper-mode Codex windows update live immediately.
 
 ### 4. Safe Uninstall
-- Double-click **`Uninstall.bat`** and confirm `Y`: removes only `%LOCALAPPDATA%\CodexStaticWallpaper` tracked files and the created shortcuts. Your repo folder, source images, and Codex data are untouched.
+- Double-click **`Uninstall.bat`** and confirm `Y`: removes only tracked files under `%LOCALAPPDATA%\CodexStaticWallpaper` and the created shortcuts. Your repo folder, personal images, and Codex data remain untouched.
 
 ---
 
@@ -44,10 +48,11 @@ Codex-Static-Wallpaper/
 ├── Install.bat           # One-click installer (supports image drag & drop)
 ├── Change-Wallpaper.bat  # Wallpaper switcher (supports drag & drop + live reload)
 ├── Uninstall.bat         # Safe manifest-based uninstaller
+├── LICENSE
 ├── README.md
 ├── README.zh-CN.md
 ├── assets/
-│   └── wallpaper.webp    # Default original sample wallpaper
+│   └── wallpaper.webp    # Default sample wallpaper (original character: ZipZipPipe)
 └── src/
     ├── Install.ps1
     ├── Change-Wallpaper.ps1

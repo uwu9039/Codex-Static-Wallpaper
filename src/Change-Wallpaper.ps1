@@ -17,6 +17,8 @@ if (-not (Test-Path -LiteralPath $runtimeDir)) {
   exit 1
 }
 
+Write-Host $ui.ChangeTipFrosted -ForegroundColor Cyan
+
 if ([string]::IsNullOrWhiteSpace($ImagePath)) {
   Add-Type -AssemblyName System.Windows.Forms
   $dlg = [System.Windows.Forms.OpenFileDialog]::new()

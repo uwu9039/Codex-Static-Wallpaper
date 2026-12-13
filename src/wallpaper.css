@@ -19,7 +19,7 @@ body::before {
   background-size: cover !important;
   background-repeat: no-repeat !important;
   /* 若使用居中构图壁纸，可改为 50% 50% (For centered wallpapers, use 50% 50%) */
-  background-position: 82% 42% !important;
+  background-position: 72% 42% !important;
   opacity: 0.76 !important;
 }
 html[data-theme="dark"] body::before {
