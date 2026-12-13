@@ -1,0 +1,6 @@
+*.lnk
+codex.ico
+install-manifest.json
+last-status.txt
+.DS_Store
+Thumbs.db

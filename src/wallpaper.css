@@ -1,0 +1,85 @@
+/* Codex 静态低功耗壁纸样式（无 backdrop-filter 模糊、无动画、无 JS 轮询） */
+
+html {
+  background-color: #FAF8FD !important;
+}
+html[data-theme="dark"] {
+  background-color: #14111D !important;
+}
+body {
+  background: transparent !important;
+}
+body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-image: url("__WALLPAPER_DATA_URL__") !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  /* 若使用居中构图壁纸，可改为 50% 50% (For centered wallpapers, use 50% 50%) */
+  background-position: 82% 42% !important;
+  opacity: 0.76 !important;
+}
+html[data-theme="dark"] body::before {
+  opacity: 0.34 !important;
+}
+
+/* 清除新版 Codex 的多层面罩遮挡 */
+[data-app-shell-frame],
+[data-app-shell-surface-backing],
+[data-app-shell-page-surface="true"],
+main[data-app-shell-main-surface] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-app-shell-fade] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 侧栏与输入区使用纯半透明配色，保持可读性同时避免毛玻璃 GPU 开销 */
+aside.app-shell-left-panel {
+  background: rgba(248, 245, 253, 0.56) !important;
+}
+html[data-theme="dark"] aside.app-shell-left-panel {
+  background: rgba(20, 17, 29, 0.66) !important;
+}
+[data-composer-utility-rail] {
+  background-color: rgba(244, 239, 252, 0.88) !important;
+}
+[data-composer-body] {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+}
+html[data-theme="dark"] [data-composer-utility-rail] {
+  background-color: rgba(32, 27, 46, 0.90) !important;
+}
+html[data-theme="dark"] [data-composer-body] {
+  background-color: rgba(24, 20, 36, 0.92) !important;
+}
+
+html[data-theme="light"] {
+  --color-background-composer-action-bar: rgba(244, 239, 252, 0.88);
+  --composer-background-color: rgba(255, 255, 255, 0.90);
+  --color-background-composer-surface: rgba(255, 255, 255, 0.90);
+  --color-surface-card: rgba(255, 255, 255, 0.88);
+  --color-surface-elevated: rgba(255, 255, 255, 0.98);
+  --app-color-background-elevated-primary: rgba(255, 255, 255, 0.98);
+  --app-color-background-elevated-secondary: rgba(248, 245, 253, 0.96);
+  --app-shell-sidebar-docked-background: rgba(248, 245, 253, 0.90);
+  --app-shell-sidebar-popover-background: #FFFFFF;
+}
+html[data-theme="dark"] {
+  --color-background-composer-action-bar: rgba(32, 27, 46, 0.90);
+  --composer-background-color: rgba(24, 20, 36, 0.92);
+  --color-background-composer-surface: rgba(24, 20, 36, 0.92);
+  --color-surface-card: rgba(28, 24, 42, 0.88);
+  --color-surface-elevated: rgba(26, 22, 38, 0.98);
+  --app-color-background-elevated-primary: rgba(26, 22, 38, 0.98);
+  --app-color-background-elevated-secondary: rgba(32, 27, 46, 0.96);
+  --app-shell-sidebar-docked-background: rgba(20, 17, 29, 0.90);
+  --app-shell-sidebar-popover-background: #1B1726;
+}
