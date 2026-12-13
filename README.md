@@ -22,8 +22,9 @@ A **minimalist, lightweight, ultra-low-footprint** static custom wallpaper tool 
 
 ### 1. Install
 1. Make sure **OpenAI Codex** (Microsoft Store edition) is installed.
-2. Double-click **`Install.bat`** (or drag & drop any `.png` / `.jpg` / `.webp` wallpaper directly onto `Install.bat`).
-3. The installer extracts the high-resolution official Codex icon (`icon-chatgpt.ico`) and creates **`Codex (Wallpaper)`** shortcuts on your Desktop and Start Menu.
+2. Download and extract the latest `.zip` from [Releases](https://github.com/uwu9039/Codex-Static-Wallpaper/releases) (or clone this repo).
+3. Double-click **`Install.bat`** (or drag & drop any `.png` / `.jpg` / `.webp` wallpaper directly onto `Install.bat`).
+4. The installer extracts the high-resolution official Codex icon (`icon-chatgpt.ico`) and creates **`Codex (Wallpaper)`** shortcuts on your Desktop and Start Menu.
 
 > **Tip**: Right-click **`Codex (Wallpaper)`** → **Pin to taskbar** for effortless daily launches.
 
@@ -39,6 +40,21 @@ A **minimalist, lightweight, ultra-low-footprint** static custom wallpaper tool 
 
 ### 4. Safe Uninstall
 - Double-click **`Uninstall.bat`** and confirm `Y`: removes only tracked files under `%LOCALAPPDATA%\CodexStaticWallpaper` and the created shortcuts. Your repo folder, personal images, and Codex data remain untouched.
+
+---
+
+## When to Choose This vs. Heavy Theme Studios
+
+| Feature | **Codex Static Wallpaper** | Heavy Theme / Skin Suites |
+| --- | --- | --- |
+| **Background Daemon / Persistence Agent** | **None (`0` processes after launch)** | Often runs a persistent watcher/agent (`10s` polling or restart guard) |
+| **GPU Real-Time Blur (`backdrop-filter`)** | **Off (`0` extra GPU load)** — best on battery / laptops | Usually enabled by default (`15–20px` blur shaders) |
+| **In-Page Timers / DOM Observers** | **None (`0` JS intervals / observers)** — pure static CSS | Commonly runs `MutationObserver` + periodic `setInterval` |
+| **Modifies `WindowsApps` / `app.asar`** | **No** (survives Microsoft Store updates safely) | Some unpack/patch core resources; others restart via CDP |
+| **White Veil Fix on Newer Store Codex** | **Built-in** (clears `[data-app-shell-frame]` & `[data-app-shell-surface-backing]`) | Varies by version support |
+| **Direct Store Tile Auto-Hook** | Uses generated launcher shortcut (**pin to taskbar**) | Often intercepts & restarts plain launches automatically |
+
+**Choose this tool if** you just want a **static custom wallpaper** on Windows Store Codex with **zero background overhead, zero battery drain, and zero official file modification**. If you specifically need live animated backgrounds, dynamic blurred glassmorphism, or theme-store browsing, consider a full-featured theme manager instead.
 
 ---
 
